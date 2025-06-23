@@ -511,10 +511,7 @@ export default function ChatPage() {
           )}
 
           {/* Quick Questions */}
-         
-        </CardContent>
-        <CardFooter>
- {messages.length <= 1 && !location.loading && (
+          {messages.length <= 1 && !location.loading && (
             <div className="p-4 border-t bg-gray-50">
               <p className="text-sm text-gray-600 mb-3">
                 {location.hasPermission && location.city
@@ -537,9 +534,12 @@ export default function ChatPage() {
               </div>
             </div>
           )}
+        </CardContent>
+        <CardFooter  className="p-4 border-t">
+
 
           {/* Input Form */}
-          <div className="p-4 border-t">
+          
             <form onSubmit={handleSubmit} className="flex space-x-2">
               <Textarea
                 value={input}
@@ -556,7 +556,6 @@ export default function ChatPage() {
                 <Send className="h-4 w-4" />
               </Button>
             </form>
-          </div>
         </CardFooter>
       </Card>
     </div>
