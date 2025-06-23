@@ -105,7 +105,7 @@ function FormattedMessage({ content }: { content: string }) {
       }
 
       // Cost breakdown items
-      if (line.includes("Accommodation:") || line.includes("Food:") || line.includes("Transportation:") || line.includes("Activities")) {
+      if (line.includes("Accommodation:") || line.includes("Food:") || line.includes("Transportation:") || line.includes("Activities:")) {
         const [category, cost] = line.replace("**","").split(":")
         let icon = <Home className="h-4 w-4" />
         let bgColor = "bg-green-50"
@@ -441,8 +441,7 @@ export default function ChatPage() {
           </CardTitle>
         </CardHeader>
 
-        <CardFooter>
-          <CardContent className="flex-1 flex flex-col p-0">
+        <CardContent className="flex-1 flex flex-col p-0">
           <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {messages.map((message) => (
@@ -512,7 +511,10 @@ export default function ChatPage() {
           )}
 
           {/* Quick Questions */}
-          {messages.length <= 1 && !location.loading && (
+         
+        </CardContent>
+        <CardFooter>
+ {messages.length <= 1 && !location.loading && (
             <div className="p-4 border-t bg-gray-50">
               <p className="text-sm text-gray-600 mb-3">
                 {location.hasPermission && location.city
@@ -555,7 +557,6 @@ export default function ChatPage() {
               </Button>
             </form>
           </div>
-        </CardContent>
         </CardFooter>
       </Card>
     </div>
