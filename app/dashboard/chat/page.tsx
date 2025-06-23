@@ -3,11 +3,11 @@
 import type React from "react"
 
 import { useRef, useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Send, Bot, User, MapPin, Calendar, DollarSign, Loader2, AlertCircle, Car, Home, Utensils } from "lucide-react"
+import { Send, Bot, User, MapPin, Calendar, DollarSign, Loader2, AlertCircle, Car, Home, Utensils, Activity } from "lucide-react"
 import { useChat } from "ai/react"
 import { Textarea } from "@/components/ui/textarea"
 interface QuickQuestion {
@@ -105,7 +105,7 @@ function FormattedMessage({ content }: { content: string }) {
       }
 
       // Cost breakdown items
-      if (line.includes("Accommodation:") || line.includes("Food:") || line.includes("Transportation:")) {
+      if (line.includes("Accommodation:") || line.includes("Food:") || line.includes("Transportation:") || line.includes("Activities")) {
         const [category, cost] = line.replace("**","").split(":")
         let icon = <Home className="h-4 w-4" />
         let bgColor = "bg-green-50"
@@ -115,7 +115,13 @@ function FormattedMessage({ content }: { content: string }) {
           icon = <Utensils className="h-4 w-4" />
           bgColor = "bg-orange-50"
           textColor = "text-orange-700"
-        } else if (category.includes("Transportation")) {
+        }
+         if (category.includes("Activities")){
+          icon =<Activity className="h-4 w-4" />
+          bgColor ="bg-red-50"
+          textColor="text-red-700"
+        } 
+         else if (category.includes("Transportation")) {
           icon = <Car className="h-4 w-4" />
           bgColor = "bg-purple-50"
           textColor = "text-purple-700"
@@ -435,7 +441,8 @@ export default function ChatPage() {
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="flex-1 flex flex-col p-0">
+        <CardFooter>
+          <CardContent className="flex-1 flex flex-col p-0">
           <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
             <div className="space-y-4">
               {messages.map((message) => (
@@ -549,6 +556,7 @@ export default function ChatPage() {
             </form>
           </div>
         </CardContent>
+        </CardFooter>
       </Card>
     </div>
   )
